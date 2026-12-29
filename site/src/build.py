@@ -35,7 +35,7 @@ HREFLANG = {"pt": "pt-BR", "es": "es", "en": "en"}
 SCREENS = ["painel", "raiox", "otimizacoes", "historico", "bench", "pros"]
 
 VERSAO_URL = "https://github.com/JafetRamirez/csboost-releases/releases/latest"
-SHA = "fed4fd2aad7416ab2705e9aba3bece0b9056611b81f2a96fa40ebaaf3fcca7e7"
+SHA = "04ba5137eecc9165c4354d35e6b96f71235b850f0d7045c5685281d10ccca628"
 VT = f"https://www.virustotal.com/gui/file/{SHA}"
 GA = "G-WYPCC7WB42"
 
