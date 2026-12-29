@@ -1,6 +1,6 @@
 # CSBoost — Roadmap de melhorias
 
-## Status (atualizado na v0.8.0)
+## Status (atualizado na v0.9.0)
 - ✅ #1 Benchmark integrado (PresentMon) com comparação e imagem para compartilhar
 - ✅ #3 Desinstalador oferece "Reverter tudo" (não dispara em atualização)
 - ✅ #4 Código-fonte público no GitHub + SHA256 de cada instalador nas notas da versão
@@ -21,7 +21,8 @@
 - ✅ v0.6 inteira validada em PC real em 28/10/2026 (presets de vídeo com desfazer e bloqueio com o jogo aberto, Modo Sessão trocando e devolvendo o plano, perfil NVIDIA)
 - ✅ #21 Central de ajuda em csboost.com.br/ajuda (pt, es, en) e #22 formulário de chamado por e-mail (Resend, sem banco) + botão Ajuda no app que copia o diagnóstico (v0.7)
 - ✅ #17 Guias de BIOS (XMP/EXPO por fabricante, Resizable BAR) e mais 6 guias como páginas próprias no site (pt, es, en), incluindo AMD Adrenalin só como orientação; Raio-X com "Ver guia completo", aviso de placa sem driver e driver antigo a partir de 6 meses (v0.8)
-- Próximos: v0.9 = #19 Discord, contador de downloads no site, pedido de estrela depois de uma otimização que deu certo e novo pedido na SignPath com links externos
+- ✅ Pedido de estrela depois de uma otimização que deu certo e contador de downloads no site (v0.9)
+- Próximos: conferir presets de vídeo e avisos com o CS2 e o Windows atualizados (teste em PC real); #19 Discord; novo pedido na SignPath quando houver links externos (guia da Steam, vídeo, TabNews, Reddit)
 
 ### Correções para o próximo update
 - ✅ **Configs de pros → conversor de sensibilidade** (corrigido na v0.4) (`src/pages/Pros.tsx`, card "Mesma sensibilidade do … no seu mouse"): em janela estreita o card quebra. "Seu DPI" vira duas linhas, o resultado `sensitivity 1` quebra e o botão "Copiar" vaza para fora do card. Corrigir a responsividade: empilhar input e resultado quando faltar espaço, `whitespace-nowrap` no comando e botão dentro do card. (Visto em 08/10/2026, janela de ~1270 px.)

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Check, Clock, LoaderCircle, RotateCcw, Zap } from "lucide-react";
 import { Gauge } from "../components/Gauge";
 import { IssueCard } from "../components/IssueCard";
+import { StarCard } from "../components/StarCard";
 import { Button, Loading, Panel } from "../components/ui";
 import type { Page } from "../components/Sidebar";
 import { api, errorText } from "../lib/api";
@@ -17,6 +18,8 @@ export function Dashboard({ go }: { go: (p: Page) => void }) {
   const [preset, setPreset] = useState<Preset>("seguro");
   const [steps, setSteps] = useState<Step[] | null>(null);
   const [pendingReboot, setPendingReboot] = useState(0);
+  // otimização terminou com ajustes aplicados: momento certo para o pedido de estrela (uma vez só)
+  const [optimized, setOptimized] = useState(false);
 
   // quantos ajustes já gravados só passam a valer depois de reiniciar
   useEffect(() => {
@@ -53,9 +56,12 @@ export function Dashboard({ go }: { go: (p: Page) => void }) {
     }
 
     set(1, "run");
+    setOptimized(false);
     try {
-      summarize(await api.applyTweaks(pending.map((t) => t.id)), "aplicad");
+      const res = await api.applyTweaks(pending.map((t) => t.id));
+      summarize(res, "aplicad");
       set(1, "done");
+      if (res.results.some((r) => r.ok && !r.skipped)) setOptimized(true);
     } catch (e) {
       set(1, "skip");
       notify("bad", errorText(e));
@@ -142,6 +148,11 @@ export function Dashboard({ go }: { go: (p: Page) => void }) {
                   <li className="pt-2 flex gap-2">
                     <Button variant="ghost" onClick={() => setSteps(null)}>{t("dash.done")}</Button>
                     <Button variant="quiet" onClick={() => go("historico")}>{t("dash.seeChanges")}</Button>
+                  </li>
+                )}
+                {!running && optimized && (
+                  <li className="pt-2">
+                    <StarCard title={t("star.afterOptimize")} />
                   </li>
                 )}
               </ul>

@@ -49,6 +49,7 @@ export const pt = {
   "maint.reminder": "Faz mais de um mês da última manutenção. Que tal rodar a limpeza e conferir o Raio-X?",
   "maint.go": "Fazer agora",
   "maint.later": "Depois",
+  "star.afterOptimize": "Otimização feita! Curtiu o resultado?",
   "star.title": "Curtiu o CSBoost?",
   "star.body": "Deixa uma ⭐ no GitHub. É de graça, leva 10 segundos e ajuda o CSBoost a conseguir a assinatura digital que tira o aviso do Windows.",
   "star.cta": "Deixar uma estrela",

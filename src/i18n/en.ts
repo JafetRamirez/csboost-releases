@@ -51,6 +51,7 @@ export const en: Dict = {
   "maint.reminder": "It's been over a month since the last maintenance. How about running cleanup and checking the PC Scan?",
   "maint.go": "Do it now",
   "maint.later": "Later",
+  "star.afterOptimize": "All optimized! Happy with the result?",
   "star.title": "Enjoying CSBoost?",
   "star.body": "Leave a ⭐ on GitHub. It's free, takes 10 seconds and helps CSBoost get the code signing that removes the Windows warning.",
   "star.cta": "Leave a star",

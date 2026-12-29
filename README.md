@@ -100,6 +100,10 @@ Quem estiver com o app aberto vê o aviso "Versão X disponível — Atualizar a
 
 ## O que já funciona (v0.6)
 
+**Novo na 0.9:**
+- Depois de uma otimização que aplicou ajustes, o Painel mostra uma vez o pedido de estrela no GitHub (some com "Agora não" ou depois do clique).
+- Site: total de downloads no topo ("Mais de 1.600 downloads"), calculado no build e atualizado no navegador pela API pública do GitHub, sem servidor.
+
 **Novo na 0.8:**
 - **Guias no site, um por assunto** (pt, es, en): como aumentar o FPS no CS2, XMP/EXPO na BIOS por fabricante, Resizable BAR, autoexec, opções de inicialização, CS2 na placa integrada, driver de vídeo e AMD Adrenalin (só orientação, nada gravado no driver). Ficam em `site/src/guides_content.py`.
 - Raio-X: **Ver guia completo** nos avisos de memória, placa de vídeo, driver e plano de energia, abrindo o guia no idioma do app.

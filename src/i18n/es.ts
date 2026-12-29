@@ -51,6 +51,7 @@ export const es: Dict = {
   "maint.reminder": "Hace más de un mes del último mantenimiento. ¿Qué tal correr la limpieza y revisar Rayos X?",
   "maint.go": "Hacerlo ahora",
   "maint.later": "Después",
+  "star.afterOptimize": "¡Optimización lista! ¿Te gustó el resultado?",
   "star.title": "¿Te gustó CSBoost?",
   "star.body": "Deja una ⭐ en GitHub. Es gratis, toma 10 segundos y ayuda a CSBoost a conseguir la firma digital que quita el aviso de Windows.",
   "star.cta": "Dejar una estrella",
