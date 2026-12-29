@@ -52,6 +52,8 @@ T = {
     "Recursos": ("Funciones", "Features"),
     "Dúvidas": ("Preguntas", "FAQ"),
     "Ajuda": ("Ayuda", "Help"),
+    "Mais de": ("Más de", "Over"),
+    "downloads": ("descargas", "downloads"),
     "Central de ajuda": ("Centro de ayuda", "Help center"),
     "/ajuda/": ("/es/ayuda/", "/en/help/"),
     "/ajuda/aumentar-fps-cs2/": ("/es/ayuda/aumentar-fps-cs2/", "/en/help/increase-fps-cs2/"),

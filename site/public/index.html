@@ -460,8 +460,9 @@
         <a class="csb-botao" href="https://github.com/JafetRamirez/csboost-releases/releases/latest" data-csb-download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Baixar grátis</a>
         <a class="csb-botao csb-botao--fantasma" href="#csb-como">Ver como funciona</a>
       </div>
-      <p class="csb-meta" data-anim="sobe">Windows 10 e 11 · 64 bits · <span data-csb-versao>v0.5.0</span> · <span data-csb-tamanho>2,9 MB</span></p>
+      <p class="csb-meta" data-anim="sobe">Windows 10 e 11 · 64 bits · <span data-csb-versao>v0.8.0</span> · <span data-csb-tamanho>2,9 MB</span></p>
       <ul class="csb-selos" data-stagger="70">
+        <li data-anim="sobe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span>Mais de <b data-csb-dl data-n="1600">1.600</b> downloads</span></li>
         <li data-anim="sobe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Grátis e sem anúncio</li>
         <li data-anim="sobe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Código aberto</li>
         <li data-anim="sobe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Tudo reversível</li>
@@ -756,7 +757,7 @@
       <a class="csb-botao" href="https://github.com/JafetRamirez/csboost-releases/releases/latest" data-csb-download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Baixar grátis para Windows</a>
     </div>
     <p class="csb-verificar" data-anim="sobe">
-      <span><span data-csb-versao>v0.5.0</span> · <span data-csb-tamanho>2,9 MB</span></span>
+      <span><span data-csb-versao>v0.8.0</span> · <span data-csb-tamanho>2,9 MB</span></span>
       <a href="https://www.virustotal.com/gui/file/04ba5137eecc9165c4354d35e6b96f71235b850f0d7045c5685281d10ccca628" target="_blank" rel="noopener" data-csb-vt>Análise no VirusTotal</a>
       <a href="https://github.com/JafetRamirez/csboost-releases" target="_blank" rel="noopener">Código no GitHub</a>
       <a href="https://github.com/JafetRamirez/csboost-releases/blob/main/docs/CODE_SIGNING_POLICY.md" target="_blank" rel="noopener">Code signing policy</a>
@@ -837,6 +838,21 @@
             q('[data-csb-sha]').forEach(function(s){ s.textContent = sha; });
             q('[data-csb-vt]').forEach(function(a){ a.href = 'https://www.virustotal.com/gui/file/' + sha; });
           }
+        }).catch(function(){});
+    } catch(e){}
+
+    /* ── Total de downloads (soma dos instaladores de todas as versões), arredondado para baixo em centenas ── */
+    try {
+      fetch('https://api.github.com/repos/JafetRamirez/csboost-releases/releases?per_page=100',{headers:{'Accept':'application/vnd.github+json'}})
+        .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+        .then(function(rels){
+          var total = 0;
+          rels.forEach(function(rel){ (rel.assets||[]).forEach(function(a){ if(/\.exe$/i.test(a.name)) total += a.download_count||0; }); });
+          var cem = Math.floor(total/100)*100, loc = document.documentElement.lang || 'pt-BR';
+          q('[data-csb-dl]').forEach(function(b){
+            var atual = Number(b.getAttribute('data-n')||0);
+            if(cem > atual) b.textContent = cem.toLocaleString(loc);
+          });
         }).catch(function(){});
     } catch(e){}
 

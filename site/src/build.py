@@ -38,6 +38,25 @@ VERSAO_URL = "https://github.com/JafetRamirez/csboost-releases/releases/latest"
 SHA = "04ba5137eecc9165c4354d35e6b96f71235b850f0d7045c5685281d10ccca628"
 VT = f"https://www.virustotal.com/gui/file/{SHA}"
 GA = "G-WYPCC7WB42"
+VERSAO = "v0.8.0"
+
+
+def total_downloads():
+    """Soma os downloads dos instaladores de todas as versões (GitHub), arredondado para baixo em centenas.
+    Sem rede, usa o último valor conhecido. A página ainda atualiza sozinha no navegador."""
+    import urllib.request
+    try:
+        req = urllib.request.Request("https://api.github.com/repos/JafetRamirez/csboost-releases/releases?per_page=100",
+                                     headers={"Accept": "application/vnd.github+json", "User-Agent": "csboost-site-build"})
+        rels = json.load(urllib.request.urlopen(req, timeout=15))
+        n = sum(a.get("download_count", 0) for r in rels for a in r.get("assets", []) if a["name"].lower().endswith(".exe"))
+    except Exception as e:  # noqa: BLE001
+        print("aviso: sem total de downloads do GitHub:", e)
+        n = 1624
+    return n // 100 * 100
+
+
+DL_TOTAL = total_downloads()
 
 
 def ic(d, extra=""):
@@ -117,6 +136,9 @@ def page(lang):
     html = html.replace("{{LOGO_SYMBOL}}", simbolo)
     html = html.replace("{{MARQUEE}}", "\n        ".join(f"<li>{m}</li>" for m in marquee))
     html = html.replace("{{DL}}", VERSAO_URL).replace("{{VT}}", VT).replace("{{SHA}}", SHA)
+    num = f"{DL_TOTAL:,}".replace(",", "," if lang == "en" else ".")
+    html = html.replace("{{DL_COUNT}}", num).replace("data-csb-dl>", f'data-csb-dl data-n="{DL_TOTAL}">')
+    html = html.replace("{{VERSAO}}", VERSAO)
     html = html.replace("{{LANG_LINKS}}", lang_links(lang))
     for k, v in ICONES.items():
         html = html.replace("{{%s}}" % k, v)
